@@ -91,9 +91,15 @@ async def guard(r: Request, call_next):
             "host",
         ):
             require(len(r.headers.getlist(name)) <= 1, 400, "DUPLICATE_HEADER")
-        require(r.headers.get("host") == os.environ["APP_ORIGIN"].split("//")[1])
+        personal = os.getenv("APP_ENV") == "personal"
+        expected_host = (
+            (os.getenv("API_PUBLIC_HOST") or os.environ["RENDER_EXTERNAL_HOSTNAME"])
+            if personal and (os.getenv("API_PUBLIC_HOST") or os.getenv("RENDER_EXTERNAL_HOSTNAME"))
+            else os.environ["APP_ORIGIN"].split("//")[1]
+        )
+        require(r.headers.get("host") == expected_host)
         require(
-            not any(
+            personal or not any(
                 k in r.headers
                 for k in ("forwarded", "x-forwarded-host", "x-forwarded-proto")
             )
@@ -140,6 +146,9 @@ async def guard(r: Request, call_next):
             quota((r.url.path, r.headers.get("x-dsa-client", "proxy")), 10)
         async with r.app.state.admission:
             response = await call_next(r)
+        runner = getattr(r.app.state, "personal_jobs", None)
+        if runner and getattr(r.state, "uid", None) and response.status_code < 400:
+            runner.request(immediate=r.method != "GET")
     except Denied as e:
         response = problem(r, e.status, e.code, **e.details)
     except Exception as e:  # noqa: BLE001 - keep provider and DB details out of logs
@@ -210,8 +219,10 @@ def pool(role, size=1):
         pool_recycle=900,
         hide_parameters=True,
         connect_args={
-            "connect_timeout": 2,
-            "options": "-c statement_timeout=3000 -c search_path=pg_catalog,dsa",
+            "connect_timeout": 10 if os.getenv("APP_ENV") == "personal" else 2,
+            "options": "-c statement_timeout=12000 -c search_path=pg_catalog,dsa"
+            if os.getenv("APP_ENV") == "personal"
+            else "-c statement_timeout=3000 -c search_path=pg_catalog,dsa",
         },
     )
 

@@ -24,7 +24,7 @@ def entries():
                     rid,
                     filename.removesuffix(".json"),
                     json.loads(
-                        client.get_object(Bucket=bucket, Key=key)["Body"].read()
+                        storage.read(key, ledger=True)
                     ),
                 )
 

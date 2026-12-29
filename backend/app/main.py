@@ -1,4 +1,5 @@
 import asyncio
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -29,9 +30,15 @@ async def lifespan(app: FastAPI):
     app.state.identity = security.pool("IDENTITY", 3)
     app.state.receipts = security.pool("DELETION", 2)
     app.state.engine = engine
+    app.state.personal_jobs = None
+    if os.getenv("APP_ENV") == "personal" and os.getenv("PERSONAL_JOBS_ENABLED") == "true":
+        from .personal_jobs import PersonalJobs
+        app.state.personal_jobs = PersonalJobs()
     try:
         yield
     finally:
+        if app.state.personal_jobs:
+            app.state.personal_jobs.close()
         engine.dispose()
         app.state.identity.dispose()
         app.state.receipts.dispose()
@@ -43,6 +50,17 @@ app.include_router(identity.router)
 app.include_router(account.router)
 app.include_router(routes.router)
 app.include_router(intelligence.router)
+
+
+@app.post("/api/v1/internal/jobs/run", status_code=202)
+def run_personal_jobs():
+    # The normal middleware requires the server-side gateway secret.
+    # This path is deliberately absent from the public frontend route list.
+    runner = app.state.personal_jobs
+    if not runner:
+        return JSONResponse({"status": "disabled"}, status_code=503)
+    runner.request(immediate=True)
+    return {"status": "queued"}
 
 
 @app.exception_handler(RequestValidationError)

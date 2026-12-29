@@ -34,7 +34,9 @@ async function forward(req: NextRequest) {
   if (!routes.test(path)) return error(404);
   if (req.method !== "GET" && req.headers.get("origin") !== origin.origin)
     return error(403);
-  const headers = new Headers({ host: origin.host });
+  const headers = new Headers({
+    host: process.env.APP_ENV === "personal" ? target.host : origin.host,
+  });
   if (process.env.APP_ENV !== "local") {
     const secret = process.env.API_GATEWAY_SECRET;
     if (!secret || secret.length < 32 || target.protocol !== "https:")

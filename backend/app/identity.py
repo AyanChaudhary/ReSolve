@@ -67,6 +67,8 @@ def configure():
         gateway = os.environ["API_GATEWAY_SECRET"]
         if len(gateway) < 32 or gateway in secrets:
             raise ValueError("Independent gateway secret required")
+    if os.getenv("APP_ENV") == "personal" and not os.getenv("PERSONAL_AUTH0_SUBJECT", "").startswith("auth0|"):
+        raise ValueError("Verified personal identity required")
     issuer = os.getenv("AUTH0_ISSUER")
     if local and not issuer:
         return
@@ -237,6 +239,8 @@ def issue_session(r, issuer, claims, return_to):
     raw = random_token()
     with r.app.state.identity.begin() as c:
         sub = claims["sub"]
+        if os.getenv("APP_ENV") == "personal":
+            require(sub == os.environ["PERSONAL_AUTH0_SUBJECT"], 403, "ACCOUNT_UNAVAILABLE")
         sql(
             c,
             "select pg_advisory_xact_lock(hashtextextended(:key,0))",

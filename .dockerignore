@@ -1,0 +1,9 @@
+*
+!backend/
+!backend/requirements.lock
+!backend/app/
+!backend/app/**
+!api/
+!api/openapi.json
+**/__pycache__
+**/.env*
