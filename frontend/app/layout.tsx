@@ -4,7 +4,7 @@ import SingleHistory from "./single-history";
 
 export const metadata = {
   manifest: "/manifest.webmanifest",
-  title: "DSA Mastery · Study workspace",
+  title: "ReSolve · Study workspace",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

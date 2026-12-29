@@ -1,4 +1,4 @@
-# DSA Mastery Platform — Database and API Design
+# ReSolve — Database and API Design
 
 **Version 1.0 — MVP detailed-design baseline**  
 **Product baseline:** [PRD.md](PRD.md), v1.0  

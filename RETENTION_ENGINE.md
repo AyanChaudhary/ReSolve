@@ -1,4 +1,4 @@
-# DSA Mastery Platform — Retention and FSRS Revision Engine
+# ReSolve — Retention and FSRS Revision Engine
 
 **Version 1.0 — Finalized detailed design**  
 **Status:** RE-01 through RE-06 explicitly approved by Ayan.  

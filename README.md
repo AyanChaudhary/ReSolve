@@ -1,4 +1,4 @@
-# DSA Mastery Platform
+# ReSolve
 
 The local MVP includes account controls, a unified library, imports and workers, Py-FSRS reviews, time-budgeted plans, progress and the Study Workspace PWA. **Public beta is blocked.** See [production readiness](MVP_PRODUCTION_READINESS.md), [operations](infra/OPERATIONS.md) and the [security](SECURITY_M2.md), [integration](CHAT_13_HANDOFF.md), [retention](CHAT_14_HANDOFF.md), [planner](CHAT_15_HANDOFF.md), [frontend](CHAT_16_HANDOFF.md), [verification](CHAT_17_HANDOFF.md) and [deployment](CHAT_18_HANDOFF.md) handoffs. The current local revision is `007_mastery`. The [local development report](LOCAL_DEVELOPMENT.md) supersedes the earlier handoffs for the local stack.
 

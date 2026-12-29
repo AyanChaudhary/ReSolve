@@ -1,4 +1,4 @@
-# DSA Mastery Platform — AI & Recommendation Engine
+# ReSolve — AI & Recommendation Engine
 
 **Version 1.0 — Finalized detailed design**  
 **Activity:** 07 — AI & Recommendation Engine  

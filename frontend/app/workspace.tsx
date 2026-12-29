@@ -358,7 +358,7 @@ export default function Workspace({
               strokeLinecap="round"
             />
           </svg>{" "}
-          DSA Mastery
+          ReSolve
         </a>
         {shell && (
           <nav aria-label="Study workspace">

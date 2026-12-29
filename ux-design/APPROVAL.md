@@ -1,7 +1,7 @@
 # Activity 09 — Frontend & UX decision review
 
 **Status:** UX-01–UX-16 and Visual Direction A approved by Ayan. Historical pre-approval review; the finalized authority is [FRONTEND_UX_DESIGN.md](../FRONTEND_UX_DESIGN.md).  
-**Working design:** DSA Mastery Platform, Study Workspace.  
+**Working design:** ReSolve, Study Workspace.  
 **Review artifact:** [Interactive responsive visual concepts](visual-concepts.html), using fictional records and dates. The preview is a design artifact only.
 
 ## 1. Recommended experience

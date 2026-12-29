@@ -1,4 +1,4 @@
-# DSA Mastery Platform — Frontend & UX Design
+# ReSolve — Frontend & UX Design
 
 **Version 1.0 — Finalized design specification**  
 **Activity 09 — Frontend & UX Design**  
@@ -190,7 +190,7 @@ Settings sections and screen routes use stable names. Phase 1 does not persist e
 
 ### B1. Identity, typography and layout
 
-Study Workspace uses purposeful indigo actions, slate ink, cool-gray surfaces, restrained borders and teal success. The wordmark is DSA Mastery with a small monogram. Display a compact nav, a spacious review pane and dense data tables. No decorative visual noise or redundant labels. Use self-hosted Inter (fallback system-ui, sans-serif); IBM Plex Mono (fallback ui-monospace) for code, IDs and optional time stamps. Use 16px base body/1.5, 14px table and supporting/1.5, 12px metadata/1.5, 20px H3, 24px H2 and 32px H1 desktop (28 mobile), with semantic headings independent of visual size. Use tabular numerals for time/metrics. Reading max 74ch, focus workspace 800px, content max 1280px. Spacing scale 4/8/12/16/20/24/32/40/48/64px, 12px card radius, 8px controls, 6px status badge, subtle elevations for overlays only.
+Study Workspace uses purposeful indigo actions, slate ink, cool-gray surfaces, restrained borders and teal success. The wordmark is ReSolve with a small monogram. Display a compact nav, a spacious review pane and dense data tables. No decorative visual noise or redundant labels. Use self-hosted Inter (fallback system-ui, sans-serif); IBM Plex Mono (fallback ui-monospace) for code, IDs and optional time stamps. Use 16px base body/1.5, 14px table and supporting/1.5, 12px metadata/1.5, 20px H3, 24px H2 and 32px H1 desktop (28 mobile), with semantic headings independent of visual size. Use tabular numerals for time/metrics. Reading max 74ch, focus workspace 800px, content max 1280px. Spacing scale 4/8/12/16/20/24/32/40/48/64px, 12px card radius, 8px controls, 6px status badge, subtle elevations for overlays only.
 
 | Viewport | Grid | Interaction |
 |---|---|---|
@@ -835,7 +835,7 @@ The [high-fidelity responsive preview](ux-design/visual-concepts.html) demonstra
 S01/S02 Auth / error
 Desktop                                 Mobile
 ┌──────────────────────────────────┐    ┌──────────────────┐
-│ DSA Mastery                       │    │ DSA Mastery       │
+│ ReSolve                       │    │ ReSolve       │
 │      ┌─────────────────────┐      │    │ Sign in           │
 │      │ Sign in / create     │      │    │ Continue to      │
 │      │ Continue to provider│      │    │ provider [ → ]   │

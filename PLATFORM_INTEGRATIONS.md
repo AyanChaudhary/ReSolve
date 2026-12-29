@@ -1,4 +1,4 @@
-# DSA Mastery Platform — Platform Integration Design
+# ReSolve — Platform Integration Design
 
 **Version 1.0 — Approved MVP integration baseline**  
 **Status:** Finalized. Ayan approved PI-01 through PI-06 in the Platform Integrations design discussion.  

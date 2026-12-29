@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "DSA Mastery Platform API",
+    "title": "ReSolve API",
     "version": "1.1.0",
     "description": "Contract derived from PRD v1.0, HLD v1.0 and DATABASE_API_DESIGN v1.0. Protected responses use no-store. All browser mutations require CSRF and origin validation. Additional platform-specific authorization callbacks remain conditional on authorized source discovery."
   },

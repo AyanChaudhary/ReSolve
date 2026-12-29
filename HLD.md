@@ -1,4 +1,4 @@
-# DSA Mastery Platform — High-Level System Design
+# ReSolve — High-Level System Design
 
 **Version:** 1.0 — Finalized architecture baseline  
 **Status:** Finalized. Ayan approved A01–A10 and the beta infrastructure targets.  

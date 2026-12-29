@@ -1,4 +1,4 @@
-# DSA Mastery Platform — Deployment & Infrastructure
+# ReSolve — Deployment & Infrastructure
 
 **Activity 10 | Version 1.0 | 25 December 2026 | Finalized design**
 

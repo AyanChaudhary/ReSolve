@@ -1,9 +1,9 @@
-# DSA Mastery Platform — Product Requirements Document
+# ReSolve — Product Requirements Document
 
 **Version 1.0 — Finalized product baseline**  
 **Source:** Project chat [00](https://chatgpt.com/c/6b2d3484-f93c-83ec-b638-e887c1bcd62d)  
 **Status:** Finalized. Product owner decisions and delegated product choices are recorded in Section 12.
-**Working title:** DSA Mastery Platform
+**Working title:** ReSolve
 
 ## 1. Product vision — Approved
 

@@ -1,4 +1,4 @@
-# DSA Mastery Platform — Concept Mastery Engine
+# ReSolve — Concept Mastery Engine
 
 **Version 1.0 — Finalized detailed design**  
 **Activity:** 06 — Concept Mastery Engine  

@@ -1,4 +1,4 @@
-# DSA Mastery Platform · MVP production readiness
+# ReSolve · MVP production readiness
 
 **Decision — HOLD controlled public beta.** The integrated learning workflow runs locally. The local performance target passed for the measured routes. Container advisories, provider authorization, live identity and storage, full accessibility, managed recovery, cost and operational gates remain open. No production release, paid provisioning, registry push, public DNS change or third-party learner import was performed.
 
