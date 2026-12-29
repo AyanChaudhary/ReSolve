@@ -54,7 +54,7 @@ DSA_TEST_LOCAL_AI=1 sh infra/scripts/browser-check.sh
 sh infra/scripts/restore-drill.sh
 sh infra/scripts/staging-check.sh
 sh infra/scripts/beta-load.sh
-sh "Start DSA.command"
+sh "Start ReSolve.command"
 docker compose --env-file .env.local exec -T api python - < infra/scripts/mastery-evaluation.py
 node infra/scripts/personal-check.cjs
 ```

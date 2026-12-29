@@ -6,7 +6,7 @@ The local MVP includes account controls, a unified library, imports and workers,
 
 Open [the sign-in page](http://localhost:3000/sign-in). Use **Open private workspace** for personal imports. From this project folder, copy your generated key with `pbcopy < .env.personal-key`, then paste it into the password field. Keep that file private. **Open local demo account** is shared by anyone using the same local app. Use sample data there.
 
-Double-click [Start DSA.command](Start%20DSA.command) after a restart or run `sh "Start DSA.command"`. It starts the dedicated Colima profile if needed, uses the existing database volume, starts a loopback Ollama server when available and checks the app. It does not fetch model weights. Use `docker compose --env-file .env.local up -d --build --wait` after source edits.
+Double-click [Start ReSolve.command](Start%20ReSolve.command) after a restart or run `sh "Start ReSolve.command"`. It starts the dedicated Colima profile if needed, uses the existing database volume, starts a loopback Ollama server when available and checks the app. It does not fetch model weights. Use `docker compose --env-file .env.local up -d --build --wait` after source edits.
 
 ### Bring your own practice history
 
