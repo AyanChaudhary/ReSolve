@@ -1,0 +1,16 @@
+        500000
+prepared 200 active learners, 6000 eligible problems
+round 1 6.94 s {('/me', 200): 200, ('/problems?limit=20', 200): 200, ('/reviews/due', 200): 200, ('/dashboard', 200): 200, ('/review-sessions', 201): 1000, ('/complete', 200): 1000}
+round 2 7.45 s {('/me', 200): 400, ('/problems?limit=20', 200): 400, ('/reviews/due', 200): 400, ('/dashboard', 200): 400, ('/review-sessions', 201): 2000, ('/complete', 200): 2000}
+round 3 6.77 s {('/me', 200): 600, ('/problems?limit=20', 200): 600, ('/reviews/due', 200): 600, ('/dashboard', 200): 600, ('/review-sessions', 201): 3000, ('/complete', 200): 3000}
+round 4 7.06 s {('/me', 200): 800, ('/problems?limit=20', 200): 800, ('/reviews/due', 200): 800, ('/dashboard', 200): 800, ('/review-sessions', 201): 4000, ('/complete', 200): 4000}
+round 5 7.09 s {('/me', 200): 1000, ('/problems?limit=20', 200): 1000, ('/reviews/due', 200): 1000, ('/dashboard', 200): 1000, ('/review-sessions', 201): 5000, ('/complete', 200): 5000}
+round 6 7.08 s {('/me', 200): 1200, ('/problems?limit=20', 200): 1200, ('/reviews/due', 200): 1200, ('/dashboard', 200): 1200, ('/review-sessions', 201): 6000, ('/complete', 200): 6000}
+/me 1200 p50/p95/p99 ms 63.5 124.1 150.1
+/problems?limit=20 1200 p50/p95/p99 ms 83.5 113.2 127.1
+/reviews/due 1200 p50/p95/p99 ms 110.5 142.9 153.8
+/dashboard 1200 p50/p95/p99 ms 134.6 168.4 182.3
+/review-sessions 6000 p50/p95/p99 ms 126.6 156.2 200.8
+/complete 6000 p50/p95/p99 ms 131.0 160.7 231.6
+dsa-load-cfb28cde8c5b6df1-api-1 11.66% 79.64MiB / 4.791GiB
+dsa-load-cfb28cde8c5b6df1-db-1 1.40% 259.5MiB / 4.791GiB

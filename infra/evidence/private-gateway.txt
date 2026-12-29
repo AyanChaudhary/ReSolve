@@ -1,0 +1,2 @@
+Verified private TLS, direct request denial, gateway secret replacement and Host checks
+Provider disabled and empty discovery cycle passed

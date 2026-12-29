@@ -1,0 +1,16 @@
+[project]
+name = "dsa-backend"
+version = "0.1.0"
+requires-python = "==3.13.*"
+dependencies = [
+  "alembic>=1.13,<2",
+  "sqlalchemy>=2,<3",
+  "psycopg[binary]>=3.1,<4",
+  "fastapi<1",
+  "python-multipart>=0.0.22,<1", "jsonschema>=4.23,<5",
+  "uvicorn<1",
+  "pydantic-settings>=2,<3",
+  "fsrs==6.3.4",
+  "boto3>=1.36,<2",
+  "pyjwt[crypto]>=2.10,<3", "httpx>=0.28,<1",
+]

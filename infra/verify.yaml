@@ -1,0 +1,27 @@
+services:
+  db:
+    ports: !reset []
+  web:
+    image: dsa-mastery-web
+    ports: !reset []
+    environment:
+      LOCAL_DEMO_LOGIN: "false"
+  export-worker:
+    profiles: ["manual"]
+  deletion-worker:
+    profiles: ["manual"]
+  api:
+    volumes: ["artifacts:/data/artifacts"]
+    environment:
+      LOCAL_DEMO_LOGIN: "false"
+      AUTH0_ISSUER: https://test.invalid/
+      AUTH0_CLIENT_ID: synthetic
+      AUTH0_CLIENT_SECRET: synthetic
+      DSA_DISPATCH_DATABASE_URL: postgresql+psycopg://local_dispatch:${LOCAL_DISPATCH_PASSWORD:?}@db/dsa
+      DSA_WORKER_DATABASE_URL: postgresql+psycopg://local_worker:${LOCAL_WORKER_PASSWORD:?}@db/dsa
+  sync-worker:
+    profiles: ["manual"]
+  bulk-import-worker:
+    profiles: ["manual"]
+  scheduler-worker:
+    profiles: ["manual"]

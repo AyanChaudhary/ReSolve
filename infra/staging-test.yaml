@@ -1,0 +1,21 @@
+# Disposable staging-like test only. All services are private to this project.
+services:
+  web:
+    environment:
+      APP_ENV: staging
+      APP_ORIGIN: https://learn.invalid
+      API_INTERNAL_ORIGIN: https://api:10000
+      NODE_EXTRA_CA_CERTS: /test-ca.pem
+      API_GATEWAY_SECRET: ${TEST_GATEWAY:?}
+    volumes: ["${TEST_PKI:?}/cert.pem:/test-ca.pem:ro"]
+  api:
+    command: ["python","-m","uvicorn","backend.app.main:app","--host","0.0.0.0","--port","10000","--no-access-log","--no-proxy-headers","--ssl-certfile","/test-ca.pem","--ssl-keyfile","/test-key.pem"]
+    environment:
+      APP_ENV: staging
+      APP_ORIGIN: https://learn.invalid
+      AUTH0_CALLBACK_URL: https://learn.invalid/api/v1/auth/callback
+      API_GATEWAY_SECRET: ${TEST_GATEWAY:?}
+      CODEFORCES_ENABLED: "false"
+    volumes: ["${TEST_PKI:?}/cert.pem:/test-ca.pem:ro","${TEST_PKI:?}/key.pem:/test-key.pem:ro"]
+    healthcheck:
+      test: ["CMD","python","-c","import ssl,urllib.request; urllib.request.urlopen('https://api:10000/health/ready',context=ssl.create_default_context(cafile='/test-ca.pem'),timeout=4)"]

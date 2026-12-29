@@ -1,0 +1,163 @@
+name: dsa-mastery
+x-postgres: &postgres postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
+x-backend: &backend
+  build:
+    context: ./backend
+    additional_contexts: {contract: ./api}
+  image: dsa-backend:local
+services:
+  db:
+    image: *postgres
+    environment:
+      POSTGRES_DB: dsa
+      POSTGRES_USER: local_schema_admin
+      POSTGRES_PASSWORD: ${LOCAL_ADMIN_PASSWORD:?run sh infra/scripts/local-env.sh and use --env-file .env.local}
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "local_schema_admin", "-d", "dsa"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  provision:
+    image: *postgres
+    depends_on:
+      db: {condition: service_healthy}
+    volumes:
+      - ./infra/scripts/bootstrap.sql:/init/bootstrap.sql:ro
+      - ./backend/migrations/provision_roles.sql:/init/provision_roles.sql:ro
+    environment:
+      PGPASSWORD: ${LOCAL_ADMIN_PASSWORD:?}
+      LOCAL_OWNER_PASSWORD: ${LOCAL_OWNER_PASSWORD:?}
+      LOCAL_API_PASSWORD: ${LOCAL_API_PASSWORD:?}
+      LOCAL_IDENTITY_PASSWORD: ${LOCAL_IDENTITY_PASSWORD:?}
+      LOCAL_WORKER_PASSWORD: ${LOCAL_WORKER_PASSWORD:?}
+      LOCAL_DISPATCH_PASSWORD: ${LOCAL_DISPATCH_PASSWORD:?}
+      LOCAL_DELETION_PASSWORD: ${LOCAL_DELETION_PASSWORD:?}
+    command: ["psql", "-h", "db", "-U", "local_schema_admin", "-d", "dsa", "-f", "/init/bootstrap.sql"]
+
+  migrate:
+    <<: *backend
+    environment:
+      DSA_DATABASE_URL: postgresql+psycopg://local_owner:${LOCAL_OWNER_PASSWORD:?}@db/dsa
+    command: ["python", "-m", "backend.app.migrate"]
+    depends_on:
+      provision: {condition: service_completed_successfully}
+
+  export-worker:
+    <<: *backend
+    command: ["python","-m","backend.app.worker"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    volumes: ["artifacts:/data/artifacts"]
+    environment:
+      APP_ENV: local
+      JOB_KIND: export
+      DSA_DISPATCH_DATABASE_URL: postgresql+psycopg://local_dispatch:${LOCAL_DISPATCH_PASSWORD:?}@db/dsa
+      DSA_WORKER_DATABASE_URL: postgresql+psycopg://local_worker:${LOCAL_WORKER_PASSWORD:?}@db/dsa
+
+  sync-worker:
+    <<: *backend
+    command: ["python","-m","backend.app.worker"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    volumes: ["artifacts:/data/artifacts"]
+    environment:
+      APP_ENV: local
+      JOB_KIND: sync
+      DSA_DISPATCH_DATABASE_URL: postgresql+psycopg://local_dispatch:${LOCAL_DISPATCH_PASSWORD:?}@db/dsa
+      DSA_WORKER_DATABASE_URL: postgresql+psycopg://local_worker:${LOCAL_WORKER_PASSWORD:?}@db/dsa
+
+  bulk-import-worker:
+    <<: *backend
+    command: ["python","-m","backend.app.worker"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    volumes: ["artifacts:/data/artifacts"]
+    environment:
+      APP_ENV: local
+      JOB_KIND: bulk_import
+      DSA_DISPATCH_DATABASE_URL: postgresql+psycopg://local_dispatch:${LOCAL_DISPATCH_PASSWORD:?}@db/dsa
+      DSA_WORKER_DATABASE_URL: postgresql+psycopg://local_worker:${LOCAL_WORKER_PASSWORD:?}@db/dsa
+
+  scheduler-worker:
+    <<: *backend
+    command: ["python","-m","backend.app.worker"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    volumes: ["artifacts:/data/artifacts"]
+    environment:
+      APP_ENV: local
+      JOB_KIND: scheduler
+      DSA_DISPATCH_DATABASE_URL: postgresql+psycopg://local_dispatch:${LOCAL_DISPATCH_PASSWORD:?}@db/dsa
+      DSA_WORKER_DATABASE_URL: postgresql+psycopg://local_worker:${LOCAL_WORKER_PASSWORD:?}@db/dsa
+
+  deletion-worker:
+    <<: *backend
+    command: ["python","-m","backend.app.worker"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    volumes: ["artifacts:/data/artifacts", "ledger:/data/ledger"]
+    environment:
+      APP_ENV: local
+      JOB_KIND: account_delete
+      DSA_DISPATCH_DATABASE_URL: postgresql+psycopg://local_dispatch:${LOCAL_DISPATCH_PASSWORD:?}@db/dsa
+      DSA_DELETION_DATABASE_URL: postgresql+psycopg://local_deletion:${LOCAL_DELETION_PASSWORD:?}@db/dsa
+      DELETION_LEDGER_HMAC_KEY: ${DELETION_LEDGER_HMAC_KEY:?}
+      APP_ORIGIN: http://localhost:3000
+      LOCAL_DEMO_LOGIN: ${LOCAL_DEMO_LOGIN:-false}
+      AUTH0_ISSUER: ${AUTH0_ISSUER:-}
+      AUTH0_MANAGEMENT_CLIENT_ID: ${AUTH0_MANAGEMENT_CLIENT_ID:-}
+      AUTH0_MANAGEMENT_CLIENT_SECRET: ${AUTH0_MANAGEMENT_CLIENT_SECRET:-}
+      AUTH0_MGMT_AUDIENCE: ${AUTH0_MGMT_AUDIENCE:-}
+
+  api:
+    volumes: ["artifacts:/data/artifacts", "ledger:/data/ledger"]
+    <<: *backend
+    environment:
+      APP_ENV: local
+      APP_ORIGIN: http://localhost:3000
+      LOCAL_DEMO_LOGIN: ${LOCAL_DEMO_LOGIN:-false}
+      LOCAL_KEY_DIGEST: ${LOCAL_KEY_DIGEST:-}
+      AUTH0_CALLBACK_URL: http://localhost:3000/api/v1/auth/callback
+      AUTH0_ISSUER: ${AUTH0_ISSUER:-}
+      AUTH0_CLIENT_ID: ${AUTH0_CLIENT_ID:-}
+      AUTH0_CLIENT_SECRET: ${AUTH0_CLIENT_SECRET:-}
+      DSA_IDENTITY_DATABASE_URL: postgresql+psycopg://local_identity:${LOCAL_IDENTITY_PASSWORD:?}@db/dsa
+      DSA_DELETION_DATABASE_URL: postgresql+psycopg://local_deletion:${LOCAL_DELETION_PASSWORD:?}@db/dsa
+      SESSION_DIGEST_KEY: ${SESSION_DIGEST_KEY:?}
+      CSRF_KEY: ${CSRF_KEY:?}
+      OIDC_TRANSACTION_KEY: ${OIDC_TRANSACTION_KEY:?}
+      DELETION_LEDGER_HMAC_KEY: ${DELETION_LEDGER_HMAC_KEY:?}
+      DSA_API_DATABASE_URL: postgresql+psycopg://local_api:${LOCAL_API_PASSWORD:?}@db/dsa
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:10000/health/ready', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  web:
+    build: ./frontend
+    environment:
+      APP_ENV: local
+      APP_ORIGIN: http://localhost:3000
+      LOCAL_DEMO_LOGIN: ${LOCAL_DEMO_LOGIN:-false}
+      AUTH0_ISSUER: ${AUTH0_ISSUER:-}
+      API_INTERNAL_ORIGIN: http://api:10000
+    ports: ["127.0.0.1:3000:10000"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:10000/health/ready').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 5s
+      timeout: 6s
+      retries: 12
+
+volumes:
+  pgdata:
+  artifacts:
+  ledger:

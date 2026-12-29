@@ -1,0 +1,32 @@
+# Provision only after mapping the telemetry collector's metrics and labels.
+groups:
+  - name: dsa-beta
+    rules:
+      - alert: OrdinaryApiP95
+        expr: |
+          histogram_quantile(0.95, sum by (le, action) (rate(dsa_http_duration_seconds_bucket{class="ordinary"}[10m]))) >= 0.5
+          and on(action) sum by(action) (increase(dsa_http_duration_seconds_count{class="ordinary"}[10m])) >= 100
+        for: 10m
+        labels: {severity: warning}
+      - alert: ApiErrors
+        expr: sum(rate(dsa_requests_total{status=~"5.."}[10m])) / sum(rate(dsa_requests_total[10m])) > 0.01
+        for: 10m
+        labels: {severity: critical}
+      - alert: BackupLate
+        expr: time() - dsa_last_verified_snapshot_timestamp_seconds > 2700
+        labels: {severity: warning}
+      - alert: RecoveryPointAtRisk
+        expr: time() - dsa_last_verified_snapshot_timestamp_seconds > 3600 or absent(dsa_last_verified_snapshot_timestamp_seconds)
+        labels: {severity: critical}
+      - alert: DiscoveryStopped
+        expr: time() - dsa_last_discovery_timestamp_seconds > 180 or absent(dsa_last_discovery_timestamp_seconds)
+        labels: {severity: critical}
+      - alert: WorkerStopped
+        expr: time() - dsa_worker_heartbeat_timestamp_seconds > 120 or absent(dsa_worker_heartbeat_timestamp_seconds)
+        labels: {severity: critical}
+      - alert: QueueDelay
+        expr: dsa_oldest_eligible_seconds{class="interactive"} > 120
+        labels: {severity: warning}
+      - alert: LearningIntegrity
+        expr: increase(dsa_integrity_failures_total[5m]) > 0
+        labels: {severity: critical}

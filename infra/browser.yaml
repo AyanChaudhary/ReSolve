@@ -1,0 +1,14 @@
+# Used only with verify.yaml. Temporary TLS is terminated by the test process.
+services:
+  web:
+    ports: ["127.0.0.1:3314:10000"]
+    environment:
+      APP_ORIGIN: https://localhost:3313
+  api:
+    environment:
+      APP_ORIGIN: https://localhost:3313
+      AUTH0_CALLBACK_URL: https://localhost:3313/api/v1/auth/callback
+  bulk-import-worker:
+    profiles: !reset []
+  scheduler-worker:
+    profiles: !reset []

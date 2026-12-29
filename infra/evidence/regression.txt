@@ -1,0 +1,45 @@
+test_bad_state_and_headers (backend.tests.test_security.Security.test_bad_state_and_headers) ... ok
+test_deletion (backend.tests.test_security.Security.test_deletion) ... request=[redacted] failure=OSError
+test_interrupted_acceptance (backend.tests.test_security.Security.test_interrupted_acceptance) ... request=[redacted] failure=OSError
+test_oidc (backend.tests.test_security.Security.test_oidc) ... ok
+test_role_guard (backend.tests.test_security.Security.test_role_guard) ... ok
+test_session (backend.tests.test_security.Security.test_session) ... ok
+test_tenants (backend.tests.test_security.Security.test_tenants) ... ok
+test_bulk (backend.tests.test_library.Library.test_bulk) ... ok
+test_cancel_retry_and_expiry (backend.tests.test_library.Library.test_cancel_retry_and_expiry) ... Run deferred OSError
+test_delete_fences_bulk (backend.tests.test_library.Library.test_delete_fences_bulk) ... ok
+test_disconnect_fence (backend.tests.test_library.Library.test_disconnect_fence) ... ok
+test_formats_and_export (backend.tests.test_library.Library.test_formats_and_export) ... ok
+test_http_classification (backend.tests.test_library.Library.test_http_classification) ... ok
+test_library (backend.tests.test_library.Library.test_library) ... ok
+test_manual_modes (backend.tests.test_library.Library.test_manual_modes) ... ok
+test_metadata (backend.tests.test_library.Library.test_metadata) ... ok
+test_orphan_cleanup (backend.tests.test_library.Library.test_orphan_cleanup) ... ok
+test_pages (backend.tests.test_library.Library.test_pages) ... ok
+test_permits (backend.tests.test_library.Library.test_permits) ... ok
+test_recovery (backend.tests.test_library.Library.test_recovery) ... ok
+test_reviewed_merge (backend.tests.test_library.Library.test_reviewed_merge) ... ok
+test_suppression (backend.tests.test_library.Library.test_suppression) ... ok
+test_sync (backend.tests.test_library.Library.test_sync) ... ok
+test_formats (backend.tests.test_library.Validation.test_formats) ... ok
+test_ad_hoc_and_prospective_target (backend.tests.test_learning.Learning.test_ad_hoc_and_prospective_target) ... ok
+test_carry_and_timezone (backend.tests.test_learning.Learning.test_carry_and_timezone) ... ok
+test_concurrent_grades (backend.tests.test_learning.Learning.test_concurrent_grades) ... ok
+test_expired_and_cross_tenant (backend.tests.test_learning.Learning.test_expired_and_cross_tenant) ... ok
+test_grade_rollback (backend.tests.test_learning.Learning.test_grade_rollback) ... request=[redacted] failure=RuntimeError
+test_plan (backend.tests.test_learning.Learning.test_plan) ... ok
+test_plan_race (backend.tests.test_learning.Learning.test_plan_race) ... ok
+test_reference_equation (backend.tests.test_learning.Learning.test_reference_equation) ... ok
+test_repeated_failure (backend.tests.test_learning.Learning.test_repeated_failure) ... ok
+test_reservation (backend.tests.test_learning.Learning.test_reservation) ... ok
+test_review (backend.tests.test_learning.Learning.test_review) ... ok
+test_vectors (backend.tests.test_learning.Learning.test_vectors) ... ok
+Ran 36 tests in 2.802s
+OK
+SSR, gateway, session, origin and cookie checks passed
+M1, M2 and M3 migration, security, isolation and recovery checks passed.
+axe passed today
+axe passed review
+axe passed progress
+WebKit desktop and mobile authenticated study checks passed
+WebKit offline fallback and return to history passed

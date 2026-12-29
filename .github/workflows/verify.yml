@@ -1,0 +1,74 @@
+name: MVP verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '24.24.0'}
+      - name: Verify contracts and dependencies
+        run: |
+          npm --prefix frontend ci
+          npm --prefix frontend run generate -- --check
+          npm --prefix frontend run typecheck
+          npm --prefix frontend audit --omit=dev
+          pipx run --spec ruff==0.17.8 ruff check backend/app backend/tests infra/ops infra/blueprint.py
+          pipx run pip-audit --no-deps --disable-pip -r backend/requirements.lock
+          python3 infra/test_blueprint.py
+      - name: Build isolated images
+        run: |
+          sh infra/scripts/local-env.sh
+          docker compose --env-file .env.local build api web
+          docker build -t dsa-ops:local infra/ops
+      - name: Database, API and recovery
+        run: |
+          sh infra/scripts/verify.sh
+          sh infra/scripts/restore-drill.sh
+          sh infra/scripts/staging-check.sh
+          docker run --network none --rm -i dsa-ops:local python - < infra/scripts/backup-check.py
+      - name: Browser journeys
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts playwright@1.66.1 axe-core@4.11.1
+          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install --with-deps webkit
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" sh infra/scripts/browser-check.sh
+      - name: Container gate
+        run: sh infra/scripts/scan.sh dsa-backend:local dsa-mastery-web:latest dsa-ops:local
+  candidate:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    environment: staging
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Build and scan exact candidates
+        run: |
+          sh infra/scripts/local-env.sh
+          docker compose --env-file .env.local build api web
+          docker build -t dsa-ops:local infra/ops
+          sh infra/scripts/verify.sh
+          sh infra/scripts/scan.sh dsa-backend:local dsa-mastery-web:latest dsa-ops:local
+      - name: Publish immutable candidates for operator review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          for pair in backend=dsa-backend:local web=dsa-mastery-web:latest ops=dsa-ops:local; do
+            image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/dsa-${pair%=*}:$GITHUB_SHA"
+            docker tag "${pair#*=}" "$image"
+            docker push "$image"
+            docker inspect --format '{{json .RepoDigests}}' "$image" >> "$GITHUB_STEP_SUMMARY"
+          done

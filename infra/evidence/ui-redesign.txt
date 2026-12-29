@@ -1,0 +1,34 @@
+# Local interface redesign verification
+
+WebKit and PostgreSQL test fixtures ran in disposable Compose projects. The localhost web service was rebuilt and returned healthy. The first browser run reached the AI coach with Ollama stopped; the subsequent and final runs passed after the loopback service was started.
+
+dsa-premium-verify.log
+
+Ran 47 tests in 3.682s
+OK
+SSR, gateway, session, origin and cookie checks passed
+M1, M2 and M3 migration, security, isolation and recovery checks passed.
+
+dsa-premium-browser-final.log
+
+axe passed today
+axe passed review
+axe passed progress
+WebKit offline fallback and return to history passed
+Three platform CSV imports passed
+axe passed mastery
+Weekly budget, automatic plan, saved practice allocation and history passed
+axe passed mastery
+Mastery mapping, practice, graph, journal, interview, transfer and weekly analytics passed
+Reviewed AI feedback saved to a private notebook
+Live Qwen and MiniLM through the authenticated browser passed
+Quick, deep and full browser grades, hint restriction and history passed
+Assisted completion preserved pre-help evidence
+axe passed today
+axe passed progress
+axe passed library
+axe passed mastery
+axe passed settings
+25 workspace screens verified in dark mode at desktop and mobile widths; preferences persisted
+WebKit desktop and mobile authenticated study checks passed
+

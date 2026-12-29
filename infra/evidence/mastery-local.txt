@@ -1,0 +1,171 @@
+Local verification on macOS, Colima, PostgreSQL 17, localhost only.
+Filtered console excerpts. Request identifiers and container startup noise omitted.
+Intentional storage failures in the recovery tests are expected.
+
+sh infra/scripts/verify.sh
+test_bad_state_and_headers (backend.tests.test_security.Security.test_bad_state_and_headers) ... ok
+test_deletion (backend.tests.test_security.Security.test_deletion) ... request=[redacted] failure=OSError
+test_interrupted_acceptance (backend.tests.test_security.Security.test_interrupted_acceptance) ... request=[redacted] failure=OSError
+test_oidc (backend.tests.test_security.Security.test_oidc) ... ok
+test_opt_in_local_demo (backend.tests.test_security.Security.test_opt_in_local_demo) ... ok
+test_role_guard (backend.tests.test_security.Security.test_role_guard) ... ok
+test_session (backend.tests.test_security.Security.test_session) ... ok
+test_tenants (backend.tests.test_security.Security.test_tenants) ... ok
+test_bulk (backend.tests.test_library.Library.test_bulk) ... ok
+test_cancel_retry_and_expiry (backend.tests.test_library.Library.test_cancel_retry_and_expiry) ... Run deferred OSError
+test_delete_fences_bulk (backend.tests.test_library.Library.test_delete_fences_bulk) ... ok
+test_disconnect_fence (backend.tests.test_library.Library.test_disconnect_fence) ... ok
+test_formats_and_export (backend.tests.test_library.Library.test_formats_and_export) ... ok
+test_http_classification (backend.tests.test_library.Library.test_http_classification) ... ok
+test_library (backend.tests.test_library.Library.test_library) ... ok
+test_manual_modes (backend.tests.test_library.Library.test_manual_modes) ... ok
+test_metadata (backend.tests.test_library.Library.test_metadata) ... ok
+test_orphan_cleanup (backend.tests.test_library.Library.test_orphan_cleanup) ... ok
+test_pages (backend.tests.test_library.Library.test_pages) ... ok
+test_permits (backend.tests.test_library.Library.test_permits) ... ok
+test_recovery (backend.tests.test_library.Library.test_recovery) ... ok
+test_reviewed_merge (backend.tests.test_library.Library.test_reviewed_merge) ... ok
+test_suppression (backend.tests.test_library.Library.test_suppression) ... ok
+test_sync (backend.tests.test_library.Library.test_sync) ... ok
+test_formats (backend.tests.test_library.Validation.test_formats) ... ok
+test_ad_hoc_and_prospective_target (backend.tests.test_learning.Learning.test_ad_hoc_and_prospective_target) ... ok
+test_carry_and_timezone (backend.tests.test_learning.Learning.test_carry_and_timezone) ... ok
+test_concurrent_grades (backend.tests.test_learning.Learning.test_concurrent_grades) ... ok
+test_expired_and_cross_tenant (backend.tests.test_learning.Learning.test_expired_and_cross_tenant) ... ok
+test_grade_rollback (backend.tests.test_learning.Learning.test_grade_rollback) ... request=[redacted] failure=RuntimeError
+test_plan (backend.tests.test_learning.Learning.test_plan) ... ok
+test_plan_race (backend.tests.test_learning.Learning.test_plan_race) ... ok
+test_reference_equation (backend.tests.test_learning.Learning.test_reference_equation) ... ok
+test_repeated_failure (backend.tests.test_learning.Learning.test_repeated_failure) ... ok
+test_reservation (backend.tests.test_learning.Learning.test_reservation) ... ok
+test_review (backend.tests.test_learning.Learning.test_review) ... ok
+test_vectors (backend.tests.test_learning.Learning.test_vectors) ... ok
+test_ai (backend.tests.test_mastery.Mastery.test_ai) ... ok
+test_assistance (backend.tests.test_mastery.Mastery.test_assistance) ... ok
+test_calendar_and_practice_selection (backend.tests.test_mastery.Mastery.test_calendar_and_practice_selection) ... ok
+test_checkpoint_and_metrics (backend.tests.test_mastery.Mastery.test_checkpoint_and_metrics) ... ok
+test_familiar_and_export (backend.tests.test_mastery.Mastery.test_familiar_and_export) ... ok
+test_history (backend.tests.test_mastery.Mastery.test_history) ... ok
+test_modes_and_real_recall (backend.tests.test_mastery.Mastery.test_modes_and_real_recall) ... ok
+test_private_workspace (backend.tests.test_mastery.Mastery.test_private_workspace) ... ok
+test_replay_isolation_and_limits (backend.tests.test_mastery.Mastery.test_replay_isolation_and_limits) ... ok
+test_scoring (backend.tests.test_mastery.Mastery.test_scoring) ... ok
+Ran 47 tests in 3.704s
+OK
+SSR, gateway, session, origin and cookie checks passed
+M1, M2 and M3 migration, security, isolation and recovery checks passed.
+
+WebKit via infra/scripts/browser-check.sh with DSA_TEST_LOCAL_AI=1
+axe passed today
+axe passed review
+axe passed progress
+WebKit offline fallback and return to history passed
+Three platform CSV imports passed
+axe passed mastery
+Weekly budget, automatic plan, saved practice allocation and history passed
+axe passed mastery
+Mastery mapping, practice, graph, journal, interview, transfer and weekly analytics passed
+Reviewed AI feedback saved to a private notebook
+Live Qwen and MiniLM through the authenticated browser passed
+WebKit desktop and mobile authenticated study checks passed
+
+Local startup and private-login smoke test
+{"status":"ok"}
+Private localhost unlock, identity, mastery and logout passed
+
+Local TLS simulation
+Verified private TLS, direct request denial, gateway secret replacement and Host checks
+Provider disabled and empty discovery cycle passed
+
+Synthetic local restore. Rows in order are revision, users, review events, completed plan items, learning events and forced-RLS tables.
+Ran 2 tests in 0.333s
+OK
+007_mastery
+3
+1
+1
+13
+29
+Local synthetic restore and RLS check passed in 0 seconds
+
+Expanded load, before projection optimization
+prepared 200 active learners, 6000 eligible problems
+round 6 8.97 s {('/me', 200): 1200, ('/problems?limit=20', 200): 1200, ('/reviews/due', 200): 1200, ('/dashboard', 200): 1200, ('/mastery/summary', 200): 1200, ('/review-sessions', 201): 6000, ('/complete', 200): 6000}
+/me 1200 p50/p95/p99 ms 61.9 110.1 134.8
+/problems?limit=20 1200 p50/p95/p99 ms 83.1 121.7 172.1
+/reviews/due 1200 p50/p95/p99 ms 116.1 171.7 215.4
+/dashboard 1200 p50/p95/p99 ms 164.1 234.2 254.8
+/mastery/summary 1200 p50/p95/p99 ms 271.7 389.8 445.5
+/review-sessions 6000 p50/p95/p99 ms 130.2 314.4 379.6
+/complete 6000 p50/p95/p99 ms 130.8 210.3 421.2
+
+Additional WebKit run
+axe passed today
+axe passed review
+axe passed progress
+WebKit offline fallback and return to history passed
+Three platform CSV imports passed
+axe passed mastery
+Weekly budget, automatic plan, saved practice allocation and history passed
+axe passed mastery
+Mastery mapping, practice, graph, journal, interview, transfer and weekly analytics passed
+Reviewed AI feedback saved to a private notebook
+Live Qwen and MiniLM through the authenticated browser passed
+Quick, deep and full browser grades, hint restriction and history passed
+Assisted completion preserved pre-help evidence
+WebKit desktop and mobile authenticated study checks passed
+
+Expanded load, final projection
+prepared 200 active learners, 6000 eligible problems
+round 1 7.81 s {('/me', 200): 200, ('/problems?limit=20', 200): 200, ('/reviews/due', 200): 200, ('/dashboard', 200): 200, ('/mastery/summary', 200): 200, ('/review-sessions', 201): 1000, ('/complete', 200): 1000}
+round 2 8.38 s {('/me', 200): 400, ('/problems?limit=20', 200): 400, ('/reviews/due', 200): 400, ('/dashboard', 200): 400, ('/mastery/summary', 200): 400, ('/review-sessions', 201): 2000, ('/complete', 200): 2000}
+round 3 7.3 s {('/me', 200): 600, ('/problems?limit=20', 200): 600, ('/reviews/due', 200): 600, ('/dashboard', 200): 600, ('/mastery/summary', 200): 600, ('/review-sessions', 201): 3000, ('/complete', 200): 3000}
+round 4 7.84 s {('/me', 200): 800, ('/problems?limit=20', 200): 800, ('/reviews/due', 200): 800, ('/dashboard', 200): 800, ('/mastery/summary', 200): 800, ('/review-sessions', 201): 4000, ('/complete', 200): 4000}
+round 5 7.69 s {('/me', 200): 1000, ('/problems?limit=20', 200): 1000, ('/reviews/due', 200): 1000, ('/dashboard', 200): 1000, ('/mastery/summary', 200): 1000, ('/review-sessions', 201): 5000, ('/complete', 200): 5000}
+round 6 7.37 s {('/me', 200): 1200, ('/problems?limit=20', 200): 1200, ('/reviews/due', 200): 1200, ('/dashboard', 200): 1200, ('/mastery/summary', 200): 1200, ('/review-sessions', 201): 6000, ('/complete', 200): 6000}
+/me 1200 p50/p95/p99 ms 65.9 112.5 181.2
+/problems?limit=20 1200 p50/p95/p99 ms 81.7 111.8 129.5
+/reviews/due 1200 p50/p95/p99 ms 109.1 154.6 242.5
+/dashboard 1200 p50/p95/p99 ms 143.0 186.3 244.0
+/mastery/summary 1200 p50/p95/p99 ms 151.5 188.6 216.0
+/review-sessions 6000 p50/p95/p99 ms 127.0 167.1 190.2
+/complete 6000 p50/p95/p99 ms 129.8 172.8 200.6
+
+Contract and code checks
+> generate
+> openapi-typescript ../api/openapi.json -o src/api/generated/schema.ts --check
+
+✨ openapi-typescript 7.13.0
+
+> typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+60 OpenAPI paths validated
+All checks passed!
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+Local mastery evaluation and live MiniLM query set
+12 acyclic skills and 48 unique titled prompts with references and bounded durations
+1000 seeded histories passed replay, range, stale-evidence and single-family gates
+Arrays => Arrays, Hashing, Dynamic programming
+Hashing => Hashing, Arrays, Binary search
+Two pointers => Linked lists, Binary search, Two pointers
+Sliding window => Sliding window, Binary search, Dynamic programming
+Binary search => Binary search, Stacks, Trees
+Stacks => Sliding window, Stacks, Two pointers
+Linked lists => Linked lists, Stacks, Two pointers
+Trees => Trees, Dynamic programming, Stacks
+Graphs => Graphs, Trees, Greedy
+Dynamic programming => Dynamic programming, Trees, Linked lists
+Greedy => Greedy, Two pointers, Dynamic programming
+Heaps => Heaps, Greedy, Dynamic programming
+Synthetic retrieval checks, top 1 10 of 12 and top 3 12 of 12
+
+Offline encrypted backup round trip
+age encryption, checksums and decryption passed with synthetic dump and mocked S3

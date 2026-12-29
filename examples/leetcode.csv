@@ -1,0 +1,2 @@
+external_id,title,status,solved_at,topics,patterns,approach_explanation
+sample-ledger,Sample ledger,solved,2026-01-10,"[""Arrays""]","[""Hashing""]",Store prior counts before adding a new key.
