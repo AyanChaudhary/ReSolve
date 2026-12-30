@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "codeforces-sync": {
+      "schedule": "*/30 * * * *",
+      "path": "/api/sync",
+      "requestMethod": "GET"
+    }
+  }
+}
