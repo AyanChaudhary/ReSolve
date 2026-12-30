@@ -1,5 +1,0 @@
-# Chat 16 — Study Workspace
-
-Builds on Chats 13–15. Next.js App Router uses the same-origin gateway and existing memory-only session controls. Signed-in root leads to Today. Added review queue, early review, history, upcoming, planner and overflow, focus and receipt routes, progress, onboarding link and library history. Timing pauses when hidden. Scratchpad and retry state live in the tab. Only offline.html is installed in Cache Storage. No offline grading. The API remains the source of truth.
-
-Production Docker build passed. The generated schema check and strict TypeScript passed with host Node 26.13.0. WebKit exercised desktop library, 375px notebook conflict, worker import, Today, plan, grade, receipt and progress, plus 768px upcoming. No horizontal overflow in checked states. Cache inventory was exactly /offline.html. See infra/scripts/browser-check.cjs. These are sampled journeys. Verify real Auth0, mobile installation, screen readers, comprehensive keyboard recovery, other engines, long library pagination, and loss of connectivity mid-command before release. The client looks up plan titles from library pages because v1 PlanItem contains an ID only.

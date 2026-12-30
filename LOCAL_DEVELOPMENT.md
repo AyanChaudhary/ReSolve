@@ -1,10 +1,10 @@
 # Local feature and verification report
 
-The app runs at [localhost:3000](http://localhost:3000). See [personal setup and import instructions](README.md#personal-use-on-this-mac). The latest development pass extends the local MVP. **The full roadmap remains open.** No public release, production database, external registration, or live learner data import was performed.
+The app runs at [localhost:3000](http://localhost:3000). See [local setup and import instructions](README.md#run-locally). The latest development pass extends the local MVP. **The full roadmap remains open.** No public release, production database, external registration, or live learner data import was performed.
 
 ## Baseline and local decisions
 
-The source of truth is the [PRD](PRD.md), the [baseline cross-reference](BASELINE_TRACE.md), approved designs including [Direction A](ux-design/APPROVAL.md), and [handoff through Chat 18](CHAT_18_HANDOFF.md). Discovery located ChatGPT project conversation 00 and 14 prior local Codex conversations including the combined MVP milestones. Prior outputs and handoffs informed the work. The earlier test counts and migration revisions describe those earlier builds. This is not an assertion that every historical tool trace was reproduced.
+The source of truth is the [PRD](PRD.md) and approved designs including [Direction A](ux-design/APPROVAL.md). The earlier test counts and migration revisions describe those earlier builds. This is not an assertion that every historical tool trace was reproduced.
 
 The application still uses the Next.js same-origin gateway, FastAPI modular monolith, PostgreSQL, existing authentication and tenant context, FSRS 6.3.4, and separate worker roles. [Migration 007](backend/migrations/sql/007_mastery.sql) adds shared read-only skills and tenant-owned append-only learning events. The API role cannot edit or delete evidence in place. The worker includes it in [exports](backend/app/worker.py). Account deletion cascades to learning events. [OpenAPI](api/openapi.json) retains the v1 URL and previous operations, with additive local routes and regenerated [TypeScript types](frontend/src/api/generated/schema.ts). Mastery writes use the existing CSRF, owner lock, If-Match and idempotency mechanisms.
 
@@ -42,7 +42,7 @@ The first combined browser run reached the account rate limit. Independent synth
 
 See [captured local checks](infra/evidence/mastery-local.txt). Synthetic tests use disposable Compose projects. Personal sign-in was exercised with an empty private account. No actual provider history was read. The load test is a separate direct-loopback trial, independent of the functional browser test.
 
-Reproduce the main checks from the repository root with the dedicated Colima context and the existing ignored environment. The UI harness requires Playwright, WebKit and axe-core as described in the [README](README.md#verify). Set NODE_PATH to the directory containing both packages. The AI browser checks require the two local models and a running loopback Ollama server.
+Reproduce the main checks from the repository root with the dedicated Colima context and the existing ignored environment. The UI harness requires Playwright, WebKit and axe-core as described in the [README](README.md#verification). Set NODE_PATH to the directory containing both packages. The AI browser checks require the two local models and a running loopback Ollama server.
 
 ```sh
 export DOCKER_CONTEXT=colima-dsa

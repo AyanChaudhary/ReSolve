@@ -9,3 +9,7 @@ node_modules/
 next-env.d.ts
 .pytest_cache/
 .ruff_cache/
+
+# Local conversation handoffs and trace artifacts
+CHAT_*_HANDOFF.md
+BASELINE_TRACE.md
